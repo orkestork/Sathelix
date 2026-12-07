@@ -2,20 +2,28 @@
 
 import { useEffect, useState } from "react";
 import Emblem from "./Emblem";
+import Logo from "./Logo";
 
 const LINKS = [
+  { href: "#filosofia", label: "Filosofía" },
+  { href: "#promesas", label: "Calidad" },
   { href: "#orbita", label: "Ingredientes" },
-  { href: "#nombre", label: "La marca" },
+  { href: "#nombre", label: "Origen" },
   { href: "#ritual", label: "Ritual" },
-  { href: "#manifiesto", label: "Manifiesto" },
+  { href: "#pedir", label: "Programas" },
+  { href: "#comunidad", label: "Comunidad" },
 ];
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [overDark, setOverDark] = useState(true);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 80);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 80);
+      setOverDark(window.scrollY < window.innerHeight * 0.82);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -27,16 +35,18 @@ export default function Nav() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  const darkMode = overDark || open;
+
   return (
     <>
-      <header className={`nav ${scrolled ? "is-scrolled" : ""} ${open ? "is-open" : ""}`}>
-        <a href="#top" className="nav__brand" aria-label="Sathelix, inicio" onClick={() => setOpen(false)}>
-          <Emblem ring />
-          <span className="nav__word">Sathelix</span>
+      <header className={`nav ${scrolled ? "is-scrolled" : ""} ${open ? "is-open" : ""} ${overDark ? "is-dark" : ""}`}>
+        <a href="#top" className="nav__brand" aria-label="Phi Hélix®, inicio" onClick={() => setOpen(false)}>
+          <Emblem className="nav__emblem" />
+          <Logo className="nav__logo" inverted={darkMode} />
         </a>
         <div className="nav__actions">
           <a href="#pedir" className="btn" onClick={() => setOpen(false)}>
-            Pedir ahora
+            Tienda
           </a>
           <button
             type="button"
@@ -53,8 +63,8 @@ export default function Nav() {
 
       <nav className={`menu ${open ? "is-open" : ""}`} aria-hidden={!open}>
         <Emblem className="menu__emblem" mono />
-        <p className="eyebrow" style={{ color: "var(--night)", marginBottom: 20 }}>
-          Seven elements · One perfect orbit
+        <p className="eyebrow" style={{ color: "var(--gold)", marginBottom: 18 }}>
+          Φ (Phi) Hélix® · Alimentación Milenaria · Hecho en Colombia
         </p>
         {LINKS.map((l) => (
           <a key={l.href} href={l.href} className="menu__link display" tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}>

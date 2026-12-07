@@ -7,16 +7,12 @@ gsap.registerPlugin(ScrollTrigger);
 
 export { gsap, ScrollTrigger };
 
-export const LOADED_EVENT = "sathelix:loaded";
+export const LOADED_EVENT = "phihelix:loaded";
 
-/** Ejecuta `cb` cuando el preloader terminó (o de inmediato si ya terminó). */
+/** Ejecuta `cb` de inmediato en el siguiente frame para entrada instantánea sin preloader. */
 export function onLoaded(cb: () => void) {
-  if ((window as unknown as { __sathelixLoaded?: boolean }).__sathelixLoaded) {
-    cb();
-    return () => {};
-  }
-  window.addEventListener(LOADED_EVENT, cb, { once: true });
-  return () => window.removeEventListener(LOADED_EVENT, cb);
+  const id = requestAnimationFrame(cb);
+  return () => cancelAnimationFrame(id);
 }
 
 export const reducedMotion = () =>

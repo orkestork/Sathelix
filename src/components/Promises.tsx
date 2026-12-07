@@ -25,7 +25,6 @@ export default function Promises() {
   useGSAP(
     () => {
       const cards = gsap.utils.toArray<HTMLElement>(".pcard");
-      // cuando la siguiente tarjeta se apila, la anterior se oscurece
       cards.forEach((card, i) => {
         const next = cards[i + 1];
         if (!next) return;
@@ -39,7 +38,6 @@ export default function Promises() {
 
       if (reducedMotion()) return;
 
-      // inclinación de entrada tipo "tarjeta lanzada"
       cards.forEach((card, i) => {
         gsap.from(card, {
           rotate: i % 2 ? 4 : -4,
@@ -81,17 +79,21 @@ export default function Promises() {
       </div>
 
       <div className="promises__head">
-        <p className="eyebrow" style={{ color: "var(--gold)" }}>
-          Lo que sí · Lo que no
+        <p className="eyebrow" style={{ color: "var(--terracotta)" }}>
+          Calidad y transparencia
         </p>
         <h2 className="display">
-          Pura <span className="serif" style={{ color: "var(--gold-2)" }}>naturaleza</span>
+          Simplicidad <span style={{ color: "var(--olive)" }}>rigurosa</span>
         </h2>
       </div>
 
       <div className="promises__list">
         {PROMISES.map((p, i) => (
-          <article key={p.title} className="pcard" style={{ top: TOP + i * HEAD, zIndex: i + 1 }}>
+          <article
+            key={p.title}
+            className="pcard"
+            style={{ ["--i" as string]: i, zIndex: i + 1 }}
+          >
             <h3 className="tag pcard__head">{p.title}</h3>
             <div className="pcard__body">
               <span className="pcard__icon">

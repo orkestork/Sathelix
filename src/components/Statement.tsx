@@ -13,9 +13,9 @@ export default function Statement() {
       if (reducedMotion()) return;
       gsap.to(".statement .word, .statement .ico", {
         opacity: 1,
-        stagger: 0.08,
+        stagger: 0.06,
         ease: "none",
-        scrollTrigger: { trigger: root.current, start: "top 75%", end: "bottom 60%", scrub: true },
+        scrollTrigger: { trigger: root.current, start: "top 85%", end: "center 52%", scrub: true },
       });
       gsap.from(".statement .ico", {
         rotate: -180,
@@ -29,33 +29,36 @@ export default function Statement() {
   );
 
   return (
-    <section ref={root} className="statement">
-      <p>
-        {words("Avena, chía, linaza, quinoa,")}
-        <span className="ico word">
-          <img src="/img/ing/quinoa.png" alt="" />
-        </span>{" "}
-        {words("cacao, canela y marañón. Siete ingredientes vegetales girando")}
-        <span className="ico word" style={{ color: "var(--gold)" }}>
-          <Emblem />
-        </span>{" "}
-        <span className="word">
-          <em>en</em>&nbsp;
-        </span>
-        <span className="word">
-          <em>una</em>&nbsp;
-        </span>
-        <span className="word">
-          <em>sola</em>&nbsp;
-        </span>
-        <span className="word">
-          <em>órbita.</em>&nbsp;
-        </span>
-        {words("Lo mezclas, lo agitas y tu cuerpo entiende el resto.")}
-        <span className="ico word">
-          <img src="/img/ing/canela.png" alt="" />
-        </span>
-      </p>
+    <section ref={root} className="statement" id="filosofia">
+      <div className="statement__wrap">
+        <p className="eyebrow statement__kicker">La receta ya estaba en la naturaleza</p>
+        <p className="statement__copy">
+          {words("¿Y si la naturaleza escribió la receta perfecta mucho antes que nosotros?")}
+          <span className="ico word">
+            <img src="/img/ing/quinoa.png" alt="" />
+          </span>{" "}
+          {words("El universo no prospera con ingredientes aislados, sino con un orden invisible")}
+          <span className="ico word" style={{ color: "var(--gold)" }}>
+            <Emblem />
+          </span>{" "}
+          <span className="word">
+            <em>donde</em>&nbsp;
+          </span>
+          <span className="word">
+            <em>cada</em>&nbsp;
+          </span>
+          <span className="word">
+            <em>elemento</em>&nbsp;
+          </span>
+          <span className="word">
+            <em>equilibra</em>&nbsp;
+          </span>
+          {words("a los demás. Siete alimentos reales en una mezcla creada para la vida en movimiento.")}
+          <span className="ico word">
+            <img src="/img/ing/canela.png" alt="" />
+          </span>
+        </p>
+      </div>
     </section>
   );
 }

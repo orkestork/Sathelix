@@ -5,27 +5,28 @@ import { useGSAP } from "@gsap/react";
 import { gsap, reducedMotion } from "@/lib/motion";
 import { NUTRITION } from "@/lib/data";
 
+// Colores oficiales de la Paleta de Apoyo del Manual (pág. 10)
 const STEPS = [
   {
     n: "01",
-    title: "Abre un sachet",
-    text: "33 g de nutrición vegetal. Una porción, siete ingredientes.",
-    art: "/img/ing/avena.png",
-    c: "#DFCBB3",
+    title: "Vierte 250 ml",
+    text: "Vierte agua o tu bebida vegetal favorita en tu vaso o shaker.",
+    art: "/img/ing/maranon.png",
+    c: "#F1EACF", // Natural Cream
   },
   {
     n: "02",
-    title: "Mezcla en 250 ml",
-    text: "Agua, leche o tu bebida vegetal favorita. Fría o al clima.",
-    art: "/img/ing/maranon.png",
-    c: "#A9BD6A",
+    title: "Agrega 1 sobre",
+    text: "Agrega una porción exacta de 30 g de Φ (Phi) Hélix.",
+    art: "/img/ing/avena.png",
+    c: "#F7DCA9", // Light Apricot
   },
   {
     n: "03",
-    title: "Agita y disfruta",
-    text: "Agita bien y hazlo parte de tu rutina: mañana, pre-entreno o media tarde.",
+    title: "Mezcla y activa",
+    text: "Agita o licúa en 30 segundos y disfruta: oficina, entreno o viaje.",
     art: "/img/ing/cacao.png",
-    c: "#C9A96B",
+    c: "#CE9D78", // Tierra Coral
   },
 ];
 
@@ -59,20 +60,25 @@ export default function Ritual() {
   return (
     <section ref={root} className="ritual" id="ritual">
       <div className="ritual__head">
-        <h2 className="display" style={{ overflow: "hidden" }}>
-          {"Tu ritual".split("").map((c, i) => (
-            <span key={i} className="ch" style={{ display: "inline-block" }}>
-              {c === " " ? " " : c}
+        <div>
+          <p className="eyebrow" style={{ color: "var(--terracotta)", marginBottom: 14 }}>
+            Un ritual de 30 segundos · Nutrición real para la vida en movimiento
+          </p>
+          <h2 className="display" style={{ overflow: "hidden" }}>
+            {"Abre. Mezcla.".split("").map((c, i) => (
+              <span key={i} className="ch" style={{ display: "inline-block" }}>
+                {c === " " ? "\u00A0" : c}
+              </span>
+            ))}
+            <br />
+            <span style={{ color: "var(--olive)" }}>
+              Activa.
             </span>
-          ))}
-          <br />
-          <span className="serif" style={{ color: "var(--gold-2)", textTransform: "none" }}>
-            diario
-          </span>
-        </h2>
+          </h2>
+        </div>
         <p>
-          Nutrición consciente que cabe en tu rutina. Tres pasos, treinta segundos, una órbita completa de energía
-          natural.
+          Una porción individual, portátil y fácil de preparar. Para la oficina, después de entrenar, de viaje o cuando
+          quieras una elección más ligera.
         </p>
       </div>
 
@@ -97,12 +103,12 @@ export default function Ritual() {
                 <th>
                   Por
                   <br />
-                  100 g
+                  100 ml
                 </th>
                 <th>
                   Por porción
                   <br />
-                  (33 g)
+                  (30 g)
                 </th>
               </tr>
             </thead>
@@ -116,7 +122,7 @@ export default function Ritual() {
               ))}
             </tbody>
           </table>
-          <small>Valores de referencia del empaque. Cont. neto 33 g.</small>
+          <small>Porción: 1 sobre de 30 g preparado en 250 ml. Caja x7 (210 g) y Caja x14 (420 g).</small>
         </div>
       </div>
     </section>

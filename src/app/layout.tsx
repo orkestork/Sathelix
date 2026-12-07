@@ -1,40 +1,28 @@
 import type { Metadata, Viewport } from "next";
-import { Big_Shoulders, Inter_Tight, Instrument_Serif } from "next/font/google";
+import { Cabin } from "next/font/google";
 import SmoothScroll from "@/components/SmoothScroll";
 import "./globals.css";
 
-const display = Big_Shoulders({
-  variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["700", "800", "900"],
-});
-
-const sans = Inter_Tight({
+// Tipografía palo seco limpia (equivalente web de Aller Regular y Bold del manual)
+const primary = Cabin({
   variable: "--font-sans",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-});
-
-const serif = Instrument_Serif({
-  variable: "--font-serif",
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
+  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "Sathelix — Seven elements. One perfect orbit.",
+  title: "Φ (Phi) Hélix® | Alimentación Milenaria",
   description:
-    "Batido nutricional 100% vegetal de inspiración ayurveda: avena, chía, linaza, quinoa, cacao, canela y marañón en una sola órbita. Natural energy. Total nutrition.",
+    "Siete alimentos de origen vegetal en una mezcla práctica diseñada para la vida en movimiento. 100% vegetal, 0 g azúcares añadidos, hecho en Colombia.",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0d110a",
+  themeColor: "#f1eacf",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es" className={`${display.variable} ${sans.variable} ${serif.variable}`}>
+    <html lang="es" className={primary.variable}>
       <body>
         <SmoothScroll />
         {children}

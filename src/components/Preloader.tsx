@@ -25,31 +25,36 @@ export default function Preloader() {
       }
 
       document.documentElement.style.overflow = "hidden";
-      const sevens = gsap.utils.toArray<SVGPathElement>(".loader .emblem-seven");
+      const strokes = gsap.utils.toArray<SVGPathElement>(".loader .emblem-seven");
+      const leaf = gsap.utils.toArray<SVGPathElement>(".loader .emblem-leaf");
       const counter = { v: 0 };
       const num = root.current!.querySelector(".loader__num")!;
 
-      gsap.set(sevens, { strokeDasharray: 140, strokeDashoffset: 140 });
-      gsap.set(".loader .emblem-ring", { opacity: 0, scale: 0.6, transformOrigin: "50% 50%" });
+      strokes.forEach((p) => {
+        const len = p.getTotalLength();
+        gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
+      });
+      gsap.set(leaf, { opacity: 0, scale: 0.4, transformOrigin: "0% 100%" });
+      gsap.set(".loader .emblem-ring", { opacity: 0, scale: 0.65, transformOrigin: "50% 50%" });
 
       gsap
         .timeline({ onComplete: finish })
-        .to(sevens, { strokeDashoffset: 0, duration: 0.55, stagger: 0.14, ease: "power2.out" })
+        .to(strokes, { strokeDashoffset: 0, duration: 0.9, stagger: 0.16, ease: "power2.out" })
+        .to(leaf, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)" }, "-=0.3")
         .to(
           counter,
           {
             v: 7,
-            duration: 0.55 + 0.14 * 6,
+            duration: 1.25,
             ease: "none",
             onUpdate: () => (num.textContent = `0${Math.round(counter.v)}`),
           },
           0,
         )
-        .to(".loader .emblem-ring", { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(2)" }, "-=0.3")
-        .to(".loader__emblem", { rotate: 360 / 7, duration: 0.8, ease: "power3.inOut" }, "-=0.2")
-        .to(".loader__count", { opacity: 0, y: 20, duration: 0.4 }, "<")
-        .to(".loader__emblem", { scale: 0.2, opacity: 0, duration: 0.5, ease: "power3.in" })
-        .to(root.current, { clipPath: "inset(0 0 100% 0)", duration: 0.9, ease: "expo.inOut" }, "-=0.15");
+        .to(".loader .emblem-ring", { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(2)" }, "-=0.35")
+        .to(".loader__count", { opacity: 0, y: 20, duration: 0.35 }, "+=0.1")
+        .to(".loader__emblem", { scale: 0.25, opacity: 0, duration: 0.45, ease: "power3.in" }, "<")
+        .to(root.current, { clipPath: "inset(0 0 100% 0)", duration: 0.85, ease: "expo.inOut" }, "-=0.12");
     },
     { scope: root },
   );
@@ -62,12 +67,12 @@ export default function Preloader() {
         <Emblem ring />
       </div>
       <div className="loader__count">
-        <span className="eyebrow" style={{ color: "var(--sand)" }}>
-          Seven elements.
+        <span className="eyebrow" style={{ color: "var(--earth-deep)" }}>
+          Phi Hélix® · Alimentación Milenaria
           <br />
-          One perfect orbit.
+          7 ingredientes vegetales
         </span>
-        <span className="loader__num display outline-gold">00</span>
+        <span className="loader__num display outline">00</span>
       </div>
     </div>
   );
