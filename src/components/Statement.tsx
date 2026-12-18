@@ -29,7 +29,7 @@ export default function Statement() {
   );
 
   return (
-    <section ref={root} className="statement" id="filosofia">
+    <section ref={root} className="statement" id="historia">
       <div className="statement__wrap">
         <p className="eyebrow statement__kicker">La receta ya estaba en la naturaleza</p>
         <p className="statement__copy">

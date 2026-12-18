@@ -95,7 +95,7 @@ export default function NameStory() {
         </svg>
 
         <div className="name__mobile-head">
-          <p className="eyebrow" style={{ color: "var(--terracotta)" }}>
+          <p className="eyebrow eyebrow--ink">
             El origen del nombre
           </p>
           <h2 className="display">

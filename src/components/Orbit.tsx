@@ -10,12 +10,29 @@ export default function Orbit() {
   const prev = () => setActive((i) => (i - 1 + INGREDIENTS.length) % INGREDIENTS.length);
   const next = () => setActive((i) => (i + 1) % INGREDIENTS.length);
 
+  // Teclado: flechas, Inicio y Fin recorren los ingredientes (patrón de pestañas accesible)
+  const onKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    const keys: Record<string, number> = {
+      ArrowDown: (active + 1) % INGREDIENTS.length,
+      ArrowRight: (active + 1) % INGREDIENTS.length,
+      ArrowUp: (active - 1 + INGREDIENTS.length) % INGREDIENTS.length,
+      ArrowLeft: (active - 1 + INGREDIENTS.length) % INGREDIENTS.length,
+      Home: 0,
+      End: INGREDIENTS.length - 1,
+    };
+    if (!(e.key in keys)) return;
+    e.preventDefault();
+    const idx = keys[e.key];
+    setActive(idx);
+    e.currentTarget.querySelectorAll<HTMLButtonElement>("[role=tab]")[idx]?.focus();
+  };
+
   return (
-    <section className="ing" id="orbita" aria-label="Los siete ingredientes vegetales">
+    <section className="ing" id="ingredientes" aria-label="Los siete ingredientes vegetales">
       <div className="ing__inner">
         <div className="ing__head">
           <div>
-            <p className="eyebrow" style={{ color: "var(--terracotta)" }}>
+            <p className="eyebrow eyebrow--ink">
               Siete alimentos · Una mezcla
             </p>
             <h2 className="display">
@@ -30,7 +47,7 @@ export default function Orbit() {
 
         <div className="ing__layout">
           {/* Lista numerada interactiva 01–07 */}
-          <div className="ing__list" role="tablist" aria-label="Selecciona un ingrediente">
+          <div className="ing__list" role="tablist" aria-label="Selecciona un ingrediente" aria-orientation="vertical" onKeyDown={onKeyDown}>
             {INGREDIENTS.map((item, idx) => {
               const isSelected = idx === active;
               return (
@@ -39,6 +56,8 @@ export default function Orbit() {
                   type="button"
                   role="tab"
                   aria-selected={isSelected}
+                  aria-controls="ing-panel"
+                  tabIndex={isSelected ? 0 : -1}
                   className={`ing__row ${isSelected ? "is-active" : ""}`}
                   onClick={() => setActive(idx)}
                   onMouseEnter={() => setActive(idx)}
@@ -55,7 +74,7 @@ export default function Orbit() {
           </div>
 
           {/* Escenario editorial del ingrediente seleccionado */}
-          <article className="ing__stage" aria-live="polite">
+          <article className="ing__stage" id="ing-panel" role="tabpanel" aria-live="polite">
             <div className="ing__stage-top">
               <span className="ing__counter">
                 <strong>0{active + 1}</strong> / 07 · Alimento real
@@ -71,7 +90,7 @@ export default function Orbit() {
             </div>
 
             <div className="ing__visual">
-              <img key={current.slug} src={`/img/ing/${current.slug}.png`} alt={current.name} />
+              <img key={current.slug} src={`/img/ing/${current.slug}.png`} alt={`${current.name}: ${current.note.toLowerCase()}`} />
             </div>
 
             <div className="ing__details" key={`${current.slug}-copy`}>

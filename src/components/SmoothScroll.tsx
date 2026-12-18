@@ -7,7 +7,29 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
+/** Si el ancla apunta a una pregunta frecuente (<details>), la abre. */
+function openDetails(hash: string) {
+  if (hash.length < 2) return;
+  const el = document.getElementById(decodeURIComponent(hash.slice(1)));
+  if (el instanceof HTMLDetailsElement) el.open = true;
+}
+
 export default function SmoothScroll() {
+  useEffect(() => {
+    const onHash = () => openDetails(window.location.hash);
+    const onAnchor = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]');
+      if (a) openDetails(a.getAttribute("href")!);
+    };
+    onHash();
+    window.addEventListener("hashchange", onHash);
+    document.addEventListener("click", onAnchor, true);
+    return () => {
+      window.removeEventListener("hashchange", onHash);
+      document.removeEventListener("click", onAnchor, true);
+    };
+  }, []);
+
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
@@ -26,7 +48,7 @@ export default function SmoothScroll() {
       const el = document.querySelector(id);
       if (!el) return;
       e.preventDefault();
-      lenis.scrollTo(el as HTMLElement, { offset: 0, duration: 1.6 });
+      lenis.scrollTo(el as HTMLElement, { offset: -84, duration: 1.2 });
     };
     document.addEventListener("click", onClick);
 

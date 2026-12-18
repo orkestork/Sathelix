@@ -58,10 +58,10 @@ export default function Ritual() {
   );
 
   return (
-    <section ref={root} className="ritual" id="ritual">
+    <section ref={root} className="ritual" id="preparacion">
       <div className="ritual__head">
         <div>
-          <p className="eyebrow" style={{ color: "var(--terracotta)", marginBottom: 14 }}>
+          <p className="eyebrow eyebrow--ink" style={{ marginBottom: 14 }}>
             Un ritual de 30 segundos · Nutrición real para la vida en movimiento
           </p>
           <h2 className="display" style={{ overflow: "hidden" }}>
@@ -94,7 +94,7 @@ export default function Ritual() {
           </article>
         ))}
 
-        <div className="facts">
+        <div className="facts" id="nutricion">
           <h3>Información nutricional</h3>
           <table>
             <thead>
@@ -122,7 +122,7 @@ export default function Ritual() {
               ))}
             </tbody>
           </table>
-          <small>Porción: 1 sobre de 30 g preparado en 250 ml. Caja x7 (210 g) y Caja x14 (420 g).</small>
+          <small>Porción: 1 sobre de 30 g preparado en 250 ml. Caja x7 (210 g), Caja x14 (420 g) y Frasco de vidrio x21 (630 g). Sigue siempre las instrucciones del empaque.</small>
         </div>
       </div>
     </section>

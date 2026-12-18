@@ -17,6 +17,10 @@ type Props = {
   preset: ViewPreset;
   autoSpin: boolean;
   onUserInteract?: () => void;
+  /** Se llama cuando el empaque 3D ya está montado y visible. */
+  onReady?: () => void;
+  /** Se llama si WebGL no está disponible o el 3D falla. */
+  onError?: () => void;
 };
 
 // Dimensiones físicas en unidades 3D fieles a los troqueles
@@ -50,7 +54,12 @@ function createGlowDotTexture(): THREE.CanvasTexture {
   return tex;
 }
 
-export default function ThreeBoxHero({ variant, preset, autoSpin, onUserInteract }: Props) {
+export default function ThreeBoxHero({ variant, preset, autoSpin, onUserInteract, onReady, onError }: Props) {
+  const callbacks = useRef({ onReady, onError });
+  useEffect(() => {
+    callbacks.current = { onReady, onError };
+  }, [onReady, onError]);
+
   const hostRef = useRef<HTMLDivElement>(null);
   const [draggingUI, setDraggingUI] = useState(false);
 
@@ -123,11 +132,18 @@ export default function ThreeBoxHero({ variant, preset, autoSpin, onUserInteract
     const container = hostRef.current;
     if (!container) return;
 
-    const renderer = new THREE.WebGLRenderer({
-      antialias: true,
-      alpha: true,
-      powerPreference: "high-performance",
-    });
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        alpha: true,
+        powerPreference: "high-performance",
+      });
+    } catch {
+      // Sin WebGL: el hero conserva la imagen estática del empaque
+      callbacks.current.onError?.();
+      return;
+    }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(container.clientWidth, container.clientHeight);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -215,9 +231,17 @@ export default function ThreeBoxHero({ variant, preset, autoSpin, onUserInteract
         pivot.add(meshes[k]);
       });
       sceneRefs.current = { meshes };
+      // Espera un frame para que la caja ya esté pintada antes de ocultar la imagen de respaldo
+      requestAnimationFrame(() => {
+        if (!disposed) callbacks.current.onReady?.();
+      });
     };
 
-    void loadBrandLogos().then(mountBoxes);
+    loadBrandLogos()
+      .then(mountBoxes)
+      .catch(() => {
+        if (!disposed) callbacks.current.onError?.();
+      });
 
     // Partículas ambientales suaves y sutiles
     const dotTex = createGlowDotTexture();

@@ -64,7 +64,7 @@ export default function Promises() {
   );
 
   return (
-    <section ref={root} className="promises" id="promesas">
+    <section ref={root} className="promises" id="calidad">
       <div className="promises__floats" aria-hidden="true">
         {FLOATS.map((f) => (
           <div
@@ -79,7 +79,7 @@ export default function Promises() {
       </div>
 
       <div className="promises__head">
-        <p className="eyebrow" style={{ color: "var(--terracotta)" }}>
+        <p className="eyebrow eyebrow--ink">
           Calidad y transparencia
         </p>
         <h2 className="display">

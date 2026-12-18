@@ -20,6 +20,32 @@ const paths: Record<string, React.ReactNode> = {
       <path d="M6 34 34 6" />
     </>
   ),
+  sachet: (
+    <>
+      <path d="M11 6h18l-1 28H12Z" />
+      <path d="M11 11h18" />
+      <path d="M17 22c0-3 3-5 6-5 0 3-2 6-6 6" />
+    </>
+  ),
+  glass: (
+    <>
+      <path d="M11 8h18l-2.5 26h-13Z" />
+      <path d="M12.2 18c3-1.6 5-1.6 8 0s5 1.6 7.8 0" />
+    </>
+  ),
+  boxes: (
+    <>
+      <path d="M6 16h12v18H6Z" />
+      <path d="M20 22h14v12H20Z" />
+      <path d="M24 6h8v10h-8Z" />
+    </>
+  ),
+  check: (
+    <>
+      <circle cx="20" cy="20" r="14" />
+      <path d="m13.5 20.5 4.5 4.5 8.5-9" />
+    </>
+  ),
   heart: (
     <>
       <path d="M20 33S6 24 6 15a7 7 0 0 1 14-2 7 7 0 0 1 14 2c0 9-14 18-14 18Z" />

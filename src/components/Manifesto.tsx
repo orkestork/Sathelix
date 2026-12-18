@@ -30,8 +30,8 @@ export default function Manifesto() {
     <section ref={root} className="manifesto" id="manifiesto">
       <Emblem className="manifesto__bg" mono ring />
       <div className="manifesto__inner">
-        <p className="eyebrow" style={{ color: "var(--terracotta)" }}>
-          07 / Manifiesto
+        <p className="eyebrow eyebrow--ink">
+          Manifiesto
         </p>
         <h2 className="display">
           Más que <span style={{ color: "var(--terracotta)" }}>un batido</span>
