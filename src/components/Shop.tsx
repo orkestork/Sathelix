@@ -5,35 +5,11 @@ import { useGSAP } from "@gsap/react";
 import { gsap, reducedMotion } from "@/lib/motion";
 import { PRODUCTS, PURCHASE, formatCOP, orderMessage, whatsappHref, type Product } from "@/lib/data";
 
-/** Ilustración del frasco mientras llega la foto aprobada del empaque de vidrio. */
-function Jar({ small = false }: { small?: boolean }) {
-  return (
-    <svg className={`jar ${small ? "jar--sm" : ""}`} viewBox="0 0 160 220" aria-hidden="true">
-      <rect x="34" y="8" width="92" height="30" rx="6" fill="#d7b36b" />
-      <rect x="34" y="30" width="92" height="8" fill="#c99f52" />
-      <path d="M40 40h80c10 0 18 8 18 18v136c0 10-8 18-18 18H40c-10 0-18-8-18-18V58c0-10 8-18 18-18Z" fill="#2a1a0d" opacity=".92" />
-      <path d="M30 70h8v120h-8z" fill="#fff" opacity=".12" />
-      <rect x="32" y="86" width="96" height="88" rx="6" fill="#1b1b16" />
-      <rect x="32" y="86" width="96" height="20" rx="6" fill="#9cbc6a" />
-      <text x="80" y="100" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#1b1b16" letterSpacing=".6">
-        100% VEGETAL
-      </text>
-      <text x="80" y="134" textAnchor="middle" fontSize="19" fontWeight="700" fill="#e7d7c3">
-        Phi Hélix
-      </text>
-      <text x="80" y="156" textAnchor="middle" fontSize="9" fill="#9cbc6a" letterSpacing=".4">
-        21 porciones · 630 g
-      </text>
-    </svg>
-  );
-}
-
 function Visual({ p }: { p: Product }) {
-  if (p.visual === "jar") return <Jar />;
   if (p.visual === "combo")
     return (
       <div className="combo-visual">
-        <Jar />
+        <img src="/img/frasco-x21.png" alt="" loading="lazy" />
         <span className="combo-visual__plus" aria-hidden="true">
           +
         </span>

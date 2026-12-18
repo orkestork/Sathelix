@@ -132,6 +132,7 @@ export const PRODUCTS: Product[] = [
     unitPrice: 10000,
     price: 210000,
     visual: "jar",
+    image: "/img/frasco-x21.png",
     alt: "Frasco de vidrio Phi Hélix con 21 porciones de 30 g, contenido neto 630 g",
   },
   {
